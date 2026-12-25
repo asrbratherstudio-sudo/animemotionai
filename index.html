@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnimeMotion AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292940}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+main{max-width:850px;margin:35px auto;padding:18px}
+h1{text-align:center;font-size:34px}
+.sub{text-align:center;color:#aaa}
+.panel{background:#151525;padding:22px;border:1px solid #30304c;border-radius:16px;margin-top:25px}
+label{display:block;margin:17px 0 9px;font-weight:bold}
+input,textarea,select{width:100%;padding:14px;background:#090914;color:white;border:1px solid #41415c;border-radius:9px;font-size:15px}
+textarea{height:110px;resize:vertical}
+button{background:linear-gradient(90deg,#7c3aed,#db2777);border:0;padding:15px;color:white;border-radius:9px;font-size:16px;font-weight:bold;width:100%;margin-top:20px;cursor:pointer}
+.preview{width:100%;max-height:300px;object-fit:contain;margin-top:15px;border-radius:10px;display:none}
+#status{text-align:center;color:#c4b5fd;margin-top:18px}
+footer{text-align:center;color:#777;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ AnimeMotion AI</div>
+<div>AI STUDIO</div>
+</header>
+<main>
+<h1>Create Anime Videos with AI</h1>
+<p class="sub">Turn your imagination into cinematic anime videos.</p>
+
+<div class="panel">
+<h2>🎬 Create New Video</h2>
+
+<label>1. Upload Character Image</label>
+<input type="file" id="image" accept="image/*">
+<img id="preview" class="preview">
+
+<label>2. Write Your Prompt</label>
+<textarea id="prompt" placeholder="Describe your anime scene, character movements, camera angles and environment..."></textarea>
+
+<label>3. Select Video Duration</label>
+<select id="duration">
+<option value="5">5 Seconds</option>
+<option value="10">10 Seconds</option>
+<option value="15">15 Seconds</option>
+<option value="30">30 Seconds</option>
+</select>
+
+<label>4. Video Style</label>
+<select id="style">
+<option>Japanese Anime</option>
+<option>Manhwa Animation</option>
+<option>3D Anime</option>
+<option>Cinematic Anime</option>
+</select>
+
+<button onclick="generate()">✨ Generate Anime Video</button>
+<p id="status"></p>
+</div>
+</main>
+<footer>AnimeMotion AI © 2026</footer>
+
+<script>
+const imageInput=document.getElementById('image');
+imageInput.addEventListener('change',function(){
+const file=this.files[0];
+if(file){
+const preview=document.getElementById('preview');
+preview.src=URL.createObjectURL(file);
+preview.style.display='block';
+}
+});
+
+function generate(){
+const prompt=document.getElementById('prompt').value.trim();
+const image=imageInput.files[0];
+if(!image){alert('Please upload an image first.');return;}
+if(!prompt){alert('Please write your prompt first.');return;}
+document.getElementById('status').innerText=
+'Your project details are ready. AI video generation API needs to be connected.';
+}
+</script>
+</body>
+</html>
